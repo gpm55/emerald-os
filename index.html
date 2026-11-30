@@ -2010,6 +2010,11 @@
     .s-taskbar:not(.offgrid-installed) #root-hit-offgrid,
     .s-taskbar:not(.offgrid-installed) #root-vis-offgrid,
     .s-taskbar:not(.offgrid-installed) #root-line-offgrid { display: none; pointer-events: none; }
+    .s-item[data-app="home"] { left: 42%; top: 80%; }
+    html.shell-android .s-item[data-app="home"],
+    html.shell-android #root-hit-home,
+    html.shell-android #root-vis-home,
+    html.shell-android #root-line-home { display: none; pointer-events: none; }
 
     .og-app { display: flex; flex-direction: column; height: 100%; background: #050a07; color: #e2f5e8; min-height: 0; }
     .og-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px 8px; border-bottom: 1px solid #1a3324; flex-shrink: 0; }
@@ -3659,6 +3664,9 @@ This app was installed from the mock App Store.</textarea>
             <path class="root-vis" id="root-vis-offgrid" data-app="offgrid" d="M 454.9 226.2 L 455.6 228.6 L 456.4 230.9 L 457.1 233.2 L 458.0 235.5 L 458.8 237.7 L 459.7 239.9 L 460.6 242.1 L 461.5 244.2 L 462.5 246.3 L 463.5 248.3 L 464.5 250.3 L 465.5 252.3 L 466.5 254.3 L 467.5 256.3 L 468.5 258.2 L 469.5 260.1 L 470.6 262.0 L 471.6 263.9 L 472.6 265.8 L 473.6 267.6 L 474.5 269.5 L 475.5 271.3 L 481.3 268.7 L 480.5 266.7 L 479.7 264.7 L 478.8 262.8 L 478.0 260.8 L 477.1 258.8 L 476.3 256.9 L 475.4 254.9 L 474.6 252.9 L 473.8 250.9 L 472.9 248.9 L 472.1 246.9 L 471.3 244.9 L 470.6 242.9 L 469.8 240.8 L 469.1 238.8 L 468.4 236.7 L 467.8 234.6 L 467.1 232.5 L 466.6 230.3 L 466.0 228.2 L 465.5 226.0 L 465.1 223.8 Z"/>
             <path class="root-line" id="root-line-offgrid" data-app="offgrid" d="M 460.0 225.0 C 464.0 242.0, 472.0 256.0, 478.4 270.0"/>
             <path class="root-hit" id="root-hit-offgrid" data-app="offgrid" d="M 460.0 225.0 C 464.0 242.0, 472.0 256.0, 478.4 270.0"/>
+            <path class="root-vis" id="root-vis-home" data-app="home" d="M 405.6 208.4 L 404.3 209.9 L 402.9 211.5 L 401.7 213.1 L 400.4 214.6 L 399.1 216.1 L 397.9 217.7 L 396.7 219.2 L 395.5 220.7 L 394.4 222.2 L 393.3 223.7 L 392.2 225.2 L 391.1 226.6 L 390.0 228.1 L 389.0 229.6 L 388.1 231.0 L 387.1 232.5 L 386.2 233.9 L 385.3 235.4 L 384.5 236.9 L 383.7 238.3 L 389.1 241.7 L 390.0 240.4 L 391.0 239.2 L 391.9 237.9 L 393.0 236.7 L 394.0 235.4 L 395.1 234.2 L 396.2 232.9 L 397.3 231.6 L 398.5 230.3 L 399.7 229.1 L 400.9 227.8 L 402.2 226.4 L 403.5 225.1 L 404.8 223.8 L 406.1 222.4 L 407.5 221.1 L 408.9 219.7 L 410.3 218.3 L 411.7 216.9 L 413.2 215.4 Z"/>
+            <path class="root-line" id="root-line-home" data-app="home" d="M 409.4 211.9 C 400.0 222.0, 392.0 231.0, 386.4 240.0"/>
+            <path class="root-hit" id="root-hit-home" data-app="home" d="M 409.4 211.9 C 400.0 222.0, 392.0 231.0, 386.4 240.0"/>
           </svg>
           <div class="s-items">
             <div class="cat-label" data-cat="web">Web</div>
@@ -3824,6 +3832,13 @@ This app was installed from the mock App Store.</textarea>
               </div>
               <div class="s-label">Off Grid AI</div>
             </div>
+            <div class="s-item root-down root-left" data-app="home" data-cat="home" tabindex="0" role="button" aria-label="Home">
+              <div class="peek-card"><div class="ph">Home — show the desktop</div></div>
+              <div class="s-node">
+                <svg viewBox="0 0 24 24"><path d="M4 11.2L12 4.8l8 6.4" fill="none" stroke="#b8e6c4" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M6.5 10.4V19h11V10.4" fill="none" stroke="#b8e6c4" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 19v-5.2h4V19" fill="none" stroke="#b8e6c4" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="s-label">Home</div>
+            </div>
             <button type="button" class="orb-search" id="orbSearch" aria-label="Search apps, files, settings, and the web"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>Search</span></button>
           </div>
         </div>
@@ -3845,7 +3860,7 @@ This app was installed from the mock App Store.</textarea>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 6l-8 6 8 6z" fill="currentColor" stroke="none"/><path d="M14 6l-8 6 8 6"/></svg>
     </button>
     <button type="button" id="andHomeBtn" aria-label="Home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 11.2L12 4.8l8 6.4"/><path d="M6.5 10.4V19h11V10.4"/><path d="M10 19v-5.2h4V19"/></svg>
     </button>
     <button type="button" id="andRecentsBtn" aria-label="Recents">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>
@@ -4634,6 +4649,7 @@ This app was installed from the mock App Store.</textarea>
     const app = item.getAttribute("data-app");
     item.addEventListener("click", function () {
       if (app === "ai") { goTo(0, true); return; }
+      if (app === "home") { goHome(); return; }
       if (!isLaunchable(app)) return;
       toggleOrOpen(app);
     });
@@ -4665,6 +4681,7 @@ This app was installed from the mock App Store.</textarea>
     hit.addEventListener("pointerleave", function () { setRootHot(app, false); });
     hit.addEventListener("click", function (e) {
       e.stopPropagation();
+      if (app === "home") { goHome(); return; }
       if (isLaunchable(app)) toggleOrOpen(app);
     });
   });
@@ -5085,13 +5102,17 @@ This app was installed from the mock App Store.</textarea>
       if (el) el.classList.remove("show", "is-progress", "is-done");
     });
   }
-  function androidHome() {
-    closeRecents();
-    closeSheets();
+  function goHome() {
+    if (typeof closeFlyouts === "function") closeFlyouts();
+    if (typeof closeSheets === "function") closeSheets();
+    if (typeof closeRecents === "function") closeRecents();
+    if (typeof closeDialog === "function") closeDialog(false);
     goTo(1, true);
-    backgroundAllWindows();
-    showTaskbar();
+    if (typeof backgroundAllWindows === "function") backgroundAllWindows();
+    else closeAllWindows();
+    if (typeof showTaskbar === "function") showTaskbar();
   }
+  function androidHome() { goHome(); }
   function androidBack() {
     if ($("#recents") && $("#recents").classList.contains("show")) { closeRecents(); return; }
     if ($("#dlChooser") && $("#dlChooser").classList.contains("show")) { closeSheets(); return; }
@@ -5514,6 +5535,10 @@ This app was installed from the mock App Store.</textarea>
       return "I work on this machine even without a connection. I can talk, open apps from the category roots on the taskbar — Web (DuckDuckGo and Chrome), Files, Notes, and System — lock the screen, and tell you the time. DuckDuckGo is the main browser. When you’re online, ask me to search the web.";
     if (/time|date|today|clock/.test(l))
       return "It’s " + time + " on " + date + ".";
+    if (/go home|go to (the )?desktop|show (the )?desktop|back to (the )?desktop|return to (the )?desktop/.test(l)) {
+      setTimeout(function () { goHome(); }, 250);
+      return (typeof isAndroidShell === "function" && isAndroidShell()) ? "Taking you to the home screen." : "Taking you to the desktop.";
+    }
     if (/desktop|taskbar|s task|timeline|\broots\b|where are my apps|what.?s on my desktop/.test(l))
       return "The desktop is one swipe to the right — a clean wallpaper and the clock. The assistant sits in the middle of the S taskbar. Apps branch off in category roots: Web (DuckDuckGo and Chrome), Files, Notes (Notepad), and System (Settings). DuckDuckGo is the main browser; Chrome sits on the same Web root. Hover or tap a branch or its icon to open an app.";
     if (/who are you|your name|what are you|called/.test(l))
@@ -5956,6 +5981,7 @@ This app was installed from the mock App Store.</textarea>
       { id: "files", name: "Files", kind: "app", hint: "This PC and Local Disk (C:)" },
       { id: "notepad", name: "Notepad", kind: "app", hint: "Notes root" },
       { id: "settings", name: "Settings", kind: "app", hint: "System root" },
+      { id: "home", name: "Home", kind: "home", hint: "Show the desktop" },
       { id: "play", name: "Play Store", kind: "app", hint: "Get mock Android-style apps" },
       { id: "appstore", name: "App Store", kind: "app", hint: "Get mock iPhone and iPad apps" }
     ];
@@ -6041,6 +6067,7 @@ This app was installed from the mock App Store.</textarea>
     if (!row) return;
     closeSearch();
     var it = row.item;
+    if (it.kind === "home" || it.id === "home") { goHome(); return; }
     if (it.kind === "app") { goTo(1, true); toggleOrOpen(it.id); return; }
     if (it.kind === "file") { goTo(1, true); openWin("files"); fsOpen(it.id, true); return; }
     if (it.kind === "web") { var q = it.id.replace(/^web:/, ""); openBrowser(q, "ddg"); return; }
@@ -8547,8 +8574,13 @@ This app was installed from the mock App Store.</textarea>
       }
     }
 
+    if (/go home|go to (the )?desktop|show (the )?desktop|back to (the )?desktop|return to (the )?desktop/.test(l)) {
+      setTimeout(function () { goHome(); }, 250);
+      return (typeof isAndroidShell === "function" && isAndroidShell()) ? "Taking you to the home screen." : "Taking you to the desktop.";
+    }
+
     var pathAsk = l.match(/^(?:open|go to|show|browse)\s+(?:the\s+)?(.+?)(?:\s+(?:folder|directory))?$/) || l.match(/^(?:open|go to)\s+(c:\\.+)$/i);
-    if (pathAsk && !/play store|app store|settings|chrome|notepad|taskbar/.test(l)) {
+    if (pathAsk && !/play store|app store|settings|chrome|notepad|taskbar/.test(l) && !/(^|\s)(home|desktop)$/.test(l)) {
       var raw = pathAsk[1].replace(/^(the|my)\s+/, "");
       var aliases = {
         system32: "C:\\Windows\\System32",
@@ -8696,6 +8728,10 @@ This app was installed from the mock App Store.</textarea>
       return "DuckDuckGo is the main browser, on the Web root with Chrome. Opening DuckDuckGo now.";
     }
 
+    if (/go home|go to (the )?desktop|show (the )?desktop|back to (the )?desktop|return to (the )?desktop/.test(l)) {
+      setTimeout(function () { goHome(); }, 250);
+      return (typeof isAndroidShell === "function" && isAndroidShell()) ? "Taking you to the home screen." : "Taking you to the desktop.";
+    }
     if (/desktop|taskbar|s task|timeline|\broots\b|where are my apps|what.?s on my desktop/.test(l))
       return "The desktop is one swipe to the right — a clean wallpaper and the clock. The assistant sits in the middle of the S taskbar. Apps branch off in category roots: Web (DuckDuckGo and Chrome), Files, Notes (Notepad), and System (Settings" + (toolsInstalled ? " and Emerald Tools" : "") + "). Hover or tap a branch or its icon to open an app. Use the Search button by the orb, or the Windows key, to search this PC.";
     if (/offline|internet|network|wifi|wi-fi/.test(l))
@@ -9043,6 +9079,23 @@ This app was installed from the mock App Store.</textarea>
       if (typeof ogSeedShot === "function") ogSeedShot();
       return;
     }
+    if (name === "home-branch") {
+      goTo(1, false);
+      closeAllWindows();
+      if (typeof isAppInstalled === "function" && !isAppInstalled("offgrid") && typeof installApp === "function") {
+        installApp("offgrid", { persist: false, notify: false });
+      }
+      if (typeof goHome === "function") goHome();
+      else { closeAllWindows(); showTaskbar(); }
+      return;
+    }
+    if (name === "home-android") {
+      goTo(1, false);
+      closeAllWindows();
+      if (typeof goHome === "function") goHome();
+      else { closeAllWindows(); showTaskbar(); }
+      return;
+    }
   }
 
   if (shot) {
@@ -9051,7 +9104,7 @@ This app was installed from the mock App Store.</textarea>
   }
 
   // Expose a tiny hook for the screenshot script
-  window.MyOS = { unlock: unlock, goTo: goTo, openWin: openWin, closeAllWindows: closeAllWindows, applyShot: applyShot, openBrowser: openBrowser, ddgNavigate: ddgNavigate, setBrowserEngine: setBrowserEngine, CHROME_HOME: CHROME_HOME, STORE_HOME: STORE_HOME, showTaskbar: showTaskbar, hideTaskbar: hideTaskbar, anyVisibleWindow: anyVisibleWindow, inCenterZone: inCenterZone, OS_NAME: OS_NAME, applyMode: applyMode, isAndroidShell: isAndroidShell, showDownloadChooser: showDownloadChooser, startDownload: startDownload, androidHome: androidHome, androidBack: androidBack, openRecents: openRecents, installTools: installTools, uninstallTools: uninstallTools, openSearch: openSearch, openQs: openQs, applySnap: applySnap, setQs: setQs, openPhonePanel: openPhonePanel, revealTaskbarByTap: revealTaskbarByTap, setTbStay: setTbStay, getTbStay: function () { return tbStaySec; }, tbTapHoldOn: function () { return !!tbTapHold; }, openPlayStore: openPlayStore, openAppStore: openAppStore, installApp: installApp, uninstallApp: uninstallApp, isAppInstalled: isAppInstalled, PLAY_HOME: PLAY_HOME, APPSTORE_HOME: APPSTORE_HOME, fsOpen: fsOpen, fsGoToPath: fsGoToPath, fsResolvePath: fsResolvePath, fsWinPath: fsWinPath, setShowHidden: setShowHidden, getFsCwd: function () { return fsCwd; }, openSettingsPage: openSettingsPage, showAccessDenied: showAccessDenied, openFsItem: openFsItem };
+  window.MyOS = { unlock: unlock, goTo: goTo, openWin: openWin, closeAllWindows: closeAllWindows, applyShot: applyShot, openBrowser: openBrowser, ddgNavigate: ddgNavigate, setBrowserEngine: setBrowserEngine, CHROME_HOME: CHROME_HOME, STORE_HOME: STORE_HOME, showTaskbar: showTaskbar, hideTaskbar: hideTaskbar, anyVisibleWindow: anyVisibleWindow, inCenterZone: inCenterZone, OS_NAME: OS_NAME, applyMode: applyMode, isAndroidShell: isAndroidShell, showDownloadChooser: showDownloadChooser, startDownload: startDownload, androidHome: androidHome, goHome: goHome, androidBack: androidBack, openRecents: openRecents, installTools: installTools, uninstallTools: uninstallTools, openSearch: openSearch, openQs: openQs, applySnap: applySnap, setQs: setQs, openPhonePanel: openPhonePanel, revealTaskbarByTap: revealTaskbarByTap, setTbStay: setTbStay, getTbStay: function () { return tbStaySec; }, tbTapHoldOn: function () { return !!tbTapHold; }, openPlayStore: openPlayStore, openAppStore: openAppStore, installApp: installApp, uninstallApp: uninstallApp, isAppInstalled: isAppInstalled, PLAY_HOME: PLAY_HOME, APPSTORE_HOME: APPSTORE_HOME, fsOpen: fsOpen, fsGoToPath: fsGoToPath, fsResolvePath: fsResolvePath, fsWinPath: fsWinPath, setShowHidden: setShowHidden, getFsCwd: function () { return fsCwd; }, openSettingsPage: openSettingsPage, showAccessDenied: showAccessDenied, openFsItem: openFsItem };
 })();
 </script>
 </body>
