@@ -283,8 +283,156 @@
       0% { transform: scale(0.7); opacity: 0.5; }
       100% { transform: scale(1.15); opacity: 0; }
     }
-    .ai-greet { font-weight: 300; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.03em; }
+    .ai-greet { font-weight: 300; font-size: clamp(22px, 3.4vw, 36px); letter-spacing: -0.03em; max-width: 18ch; margin: 0 auto; }
     .ai-sub { color: var(--ai-muted); font-size: 15px; font-weight: 400; max-width: 36ch; line-height: 1.45; }
+
+    /* Jarvis HUD (t123) */
+    .ai-hud {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: min(340px, 50vmin);
+      height: min(340px, 50vmin);
+      transform: none;
+      margin: 0 auto;
+      z-index: 1;
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ai-hud::before {
+      content: "";
+      position: absolute;
+      inset: 16%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(95, 224, 138, 0.18), rgba(95, 224, 138, 0.04) 42%, transparent 70%);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+    .hud-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      filter: drop-shadow(0 0 10px rgba(95, 224, 138, 0.22));
+    }
+    .hud-spin-a, .hud-spin-b, .hud-spin-c, .hud-brackets {
+      transform-origin: 200px 200px;
+    }
+    .hud-spin-a { animation: hudSpin 48s linear infinite; }
+    .hud-spin-b { animation: hudSpin 32s linear infinite reverse; }
+    .hud-spin-c { animation: hudSpin 22s linear infinite; }
+    .hud-brackets { animation: hudSpin 80s linear infinite reverse; }
+    @keyframes hudSpin {
+      to { transform: rotate(360deg); }
+    }
+    .hud-readout {
+      position: absolute;
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(180, 255, 200, 0.72);
+      font-weight: 550;
+      white-space: nowrap;
+      text-shadow: 0 0 8px rgba(95, 224, 138, 0.35);
+      line-height: 1.2;
+    }
+    .hud-tl { top: 16%; left: 7%; }
+    .hud-tr { top: 16%; right: 7%; text-align: right; }
+    .hud-bl { bottom: 17%; left: 7%; }
+    .hud-br { bottom: 17%; right: 7%; text-align: right; }
+    .ai-hud .orb { z-index: 2; }
+    .ai-hud.is-listen .hud-svg,
+    .ai-hud.is-speak .hud-svg {
+      filter: drop-shadow(0 0 16px rgba(95, 224, 138, 0.5));
+    }
+    .ai-hud.is-listen .hud-spin-a,
+    .ai-hud.is-speak .hud-spin-a { animation-duration: 10s; }
+    .ai-hud.is-listen .hud-spin-b,
+    .ai-hud.is-speak .hud-spin-b { animation-duration: 7s; }
+    .ai-hud.is-listen .hud-spin-c,
+    .ai-hud.is-speak .hud-spin-c { animation-duration: 5s; }
+    .ai-hud.is-listen .orb-core,
+    .ai-hud.is-speak .orb-core {
+      animation-duration: 1.15s;
+      box-shadow: 0 0 28px rgba(95, 224, 138, 0.95), 0 0 70px rgba(95, 224, 138, 0.45);
+    }
+    .ai-hud.is-listen::before {
+      background: radial-gradient(circle, rgba(95, 224, 138, 0.32), rgba(95, 224, 138, 0.08) 46%, transparent 72%);
+    }
+    .ai-hud.is-speak::before {
+      background: radial-gradient(circle, rgba(95, 224, 138, 0.26), rgba(95, 224, 138, 0.07) 46%, transparent 72%);
+    }
+    .screen-ai.is-chat .ai-hud {
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      transform: translate(-50%, -50%);
+      width: min(280px, 44vmin);
+      height: min(280px, 44vmin);
+      opacity: 0.42;
+      margin: 0;
+    }
+    .screen-ai.is-chat .hud-readout { opacity: 0.7; font-size: 7px; }
+    .voice-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+    }
+    .voice-toggle svg { width: 12px; height: 12px; display: block; }
+    .voice-toggle.is-muted { opacity: 0.55; }
+    .voice-toggle .ico-muted { display: none; }
+    .voice-toggle.is-muted .ico-on { display: none; }
+    .voice-toggle.is-muted .ico-muted { display: block; }
+
+    .tb-orb .tb-hud {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      filter: drop-shadow(0 0 4px rgba(95, 224, 138, 0.28));
+    }
+    .tb-orb .tb-spin-a, .tb-orb .tb-spin-b { transform-origin: 28px 28px; }
+    .tb-orb .tb-spin-a { animation: hudSpin 28s linear infinite; }
+    .tb-orb .tb-spin-b { animation: hudSpin 18s linear infinite reverse; }
+    .tb-orb.is-listen .tb-spin-a,
+    .tb-orb.is-speak .tb-spin-a { animation-duration: 8s; }
+    .tb-orb.is-listen .tb-spin-b,
+    .tb-orb.is-speak .tb-spin-b { animation-duration: 5.5s; }
+    .tb-orb.is-listen .orb-core,
+    .tb-orb.is-speak .orb-core {
+      animation-duration: 1.15s;
+      box-shadow: 0 0 20px rgba(95, 224, 138, 0.9), 0 0 40px rgba(95, 224, 138, 0.35);
+    }
+    .ai-empty { padding-top: 2px; padding-bottom: 8px; flex: 0 0 auto; justify-content: flex-start; }
+
+    @media (max-width: 700px) {
+      .ai-hud { width: min(260px, 62vmin); height: min(260px, 62vmin); }
+      .ai-empty { padding-top: 0; }
+      .hud-readout { font-size: 8px; letter-spacing: 0.12em; }
+      .screen-ai.is-chat .ai-hud { width: min(200px, 46vmin); height: min(200px, 46vmin); top: 20%; }
+    }
+    html.shell-android .ai-hud {
+      width: min(240px, 64vmin);
+      height: min(240px, 64vmin);
+    }
+    html.shell-android .ai-empty { padding-top: 0; }
+    html.shell-android .ai-greet { font-size: 22px; }
+    html.shell-android .screen-ai.is-chat .ai-hud {
+      width: min(190px, 44vmin);
+      height: min(190px, 44vmin);
+      top: 22%;
+    }
+
 
     .transcript {
       flex: 1;
@@ -2016,6 +2164,28 @@
     html.shell-android #root-vis-home,
     html.shell-android #root-line-home { display: none; pointer-events: none; }
 
+    .term {
+      display: flex; flex-direction: column; height: 100%; min-height: 0;
+      background: #010805; color: #8fe9a8;
+      font-family: Consolas, "Cascadia Mono", "Lucida Console", monospace;
+      font-size: 13px; line-height: 1.4;
+    }
+    .term-log {
+      flex: 1; overflow: auto; padding: 10px 12px 4px;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .term-block { margin: 0; }
+    .term-line {
+      display: flex; align-items: baseline; padding: 0 12px 10px;
+      gap: 0; flex-shrink: 0;
+    }
+    .term-prompt { color: #c8f5d6; white-space: pre; flex-shrink: 0; }
+    .term-in {
+      flex: 1; min-width: 0; background: transparent; border: 0; outline: none;
+      color: #8fe9a8; font: inherit; caret-color: #5fe08a; padding: 0;
+    }
+    html.shell-android .term { font-size: 12px; }
+
     .og-app { display: flex; flex-direction: column; height: 100%; background: #050a07; color: #e2f5e8; min-height: 0; }
     .og-top { display: flex; align-items: center; gap: 10px; padding: 10px 14px 8px; border-bottom: 1px solid #1a3324; flex-shrink: 0; }
     .og-mark { width: 32px; height: 32px; flex-shrink: 0; }
@@ -2287,20 +2457,52 @@
             <span data-os>Emerald OS</span>
           </div>
           <div style="display:flex;gap:10px;align-items:center">
+            <button class="offline-pill voice-toggle" id="voiceToggle" type="button" title="Voice replies on" aria-label="Mute voice replies" aria-pressed="false">
+              <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l4 3V7L7 10H4z"/><path d="M16 9.5a4 4 0 0 1 0 5"/><path d="M18.2 7.5a7 7 0 0 1 0 9"/></svg>
+              <svg class="ico-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l4 3V7L7 10H4z"/><path d="M16 9l5 6M21 9l-5 6"/></svg>
+              <span id="voiceToggleLabel">Voice</span>
+            </button>
             <button class="offline-pill" id="newChat" type="button" title="New conversation" style="cursor:pointer;letter-spacing:0.08em">New</button>
             <span class="offline-pill">Works offline</span>
           </div>
         </div>
         <div class="ai-body">
-          <div class="ai-empty" id="aiEmpty">
-            <div class="orb" aria-hidden="true">
+        <div class="ai-hud" id="aiHud" aria-hidden="true">
+            <svg class="hud-svg" viewBox="0 0 400 400" aria-hidden="true">
+              <circle class="hud-glow-disk" cx="200" cy="200" r="90" fill="rgba(95,224,138,0.06)"/>
+              <circle cx="200" cy="200" r="198" fill="none" stroke="rgba(95,224,138,0.22)" stroke-width="0.7"/>
+              <circle cx="200" cy="200" r="152" fill="none" stroke="rgba(95,224,138,0.18)" stroke-width="0.6"/>
+              <circle cx="200" cy="200" r="118" fill="none" stroke="rgba(180,255,200,0.16)" stroke-width="0.6"/>
+              <circle cx="200" cy="200" r="78" fill="none" stroke="rgba(95,224,138,0.22)" stroke-width="0.7"/>
+              <g class="hud-ticks"><line x1="200.0" y1="16.0" x2="200.0" y2="2.0" stroke="rgba(180,255,200,0.55)" stroke-width="1.15" stroke-linecap="round"/><line x1="216.6" y1="10.7" x2="217.3" y2="2.8" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="233.0" y1="12.9" x2="234.4" y2="5.0" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="249.2" y1="16.5" x2="251.2" y2="8.7" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="265.0" y1="21.5" x2="267.7" y2="13.9" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="280.3" y1="27.8" x2="283.7" y2="20.6" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="292.0" y1="40.7" x2="299.0" y2="28.5" stroke="rgba(180,255,200,0.55)" stroke-width="1.15" stroke-linecap="round"/><line x1="309.0" y1="44.4" x2="313.6" y2="37.8" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="322.1" y1="54.5" x2="327.3" y2="48.3" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="334.4" y1="65.6" x2="340.0" y2="60.0" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="345.5" y1="77.9" x2="351.7" y2="72.7" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="355.6" y1="91.0" x2="362.2" y2="86.4" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="359.3" y1="108.0" x2="371.5" y2="101.0" stroke="rgba(180,255,200,0.55)" stroke-width="1.15" stroke-linecap="round"/><line x1="372.2" y1="119.7" x2="379.4" y2="116.3" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="378.5" y1="135.0" x2="386.1" y2="132.3" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="383.5" y1="150.8" x2="391.3" y2="148.8" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="387.1" y1="167.0" x2="395.0" y2="165.6" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="389.3" y1="183.4" x2="397.2" y2="182.7" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="384.0" y1="200.0" x2="398.0" y2="200.0" stroke="rgba(180,255,200,0.55)" stroke-width="1.15" stroke-linecap="round"/><line x1="389.3" y1="216.6" x2="397.2" y2="217.3" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="387.1" y1="233.0" x2="395.0" y2="234.4" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="383.5" y1="249.2" x2="391.3" y2="251.2" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="378.5" y1="265.0" x2="386.1" y2="267.7" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="372.2" y1="280.3" x2="379.4" y2="283.7" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="359.3" y1="292.0" x2="371.5" y2="299.0" stroke="rgba(180,255,200,0.55)" stroke-width="1.15" stroke-linecap="round"/><line x1="355.6" y1="309.0" x2="362.2" y2="313.6" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="345.5" y1="322.1" x2="351.7" y2="327.3" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="334.4" y1="334.4" x2="340.0" y2="340.0" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="322.1" y1="345.5" x2="327.3" y2="351.7" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="309.0" y1="355.6" x2="313.6" y2="362.2" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="292.0" y1="359.3" x2="299.0" y2="371.5" stroke="rgba(180,255,200,0.55)" stroke-width="1.15" stroke-linecap="round"/><line x1="280.3" y1="372.2" x2="283.7" y2="379.4" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="265.0" y1="378.5" x2="267.7" y2="386.1" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="249.2" y1="383.5" x2="251.2" y2="391.3" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="233.0" y1="387.1" x2="234.4" y2="395.0" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="216.6" y1="389.3" x2="217.3" y2="397.2" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="200.0" y1="384.0" x2="200.0" y2="398.0" stroke="rgba(180,255,200,0.55)" stroke-width="1.15" stroke-linecap="round"/><line x1="183.4" y1="389.3" x2="182.7" y2="397.2" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="167.0" y1="387.1" x2="165.6" y2="395.0" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="150.8" y1="383.5" x2="148.8" y2="391.3" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="135.0" y1="378.5" x2="132.3" y2="386.1" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="119.7" y1="372.2" x2="116.3" y2="379.4" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="108.0" y1="359.3" x2="101.0" y2="371.5" stroke="rgba(180,255,200,0.55)" stroke-width="1.15" stroke-linecap="round"/><line x1="91.0" y1="355.6" x2="86.4" y2="362.2" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="77.9" y1="345.5" x2="72.7" y2="351.7" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="65.6" y1="334.4" x2="60.0" y2="340.0" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="54.5" y1="322.1" x2="48.3" y2="327.3" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="44.4" y1="309.0" x2="37.8" y2="313.6" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="40.7" y1="292.0" x2="28.5" y2="299.0" stroke="rgba(180,255,200,0.55)" stroke-width="1.15" stroke-linecap="round"/><line x1="27.8" y1="280.3" x2="20.6" y2="283.7" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="21.5" y1="265.0" x2="13.9" y2="267.7" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="16.5" y1="249.2" x2="8.7" y2="251.2" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="12.9" y1="233.0" x2="5.0" y2="234.4" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="10.7" y1="216.6" x2="2.8" y2="217.3" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="16.0" y1="200.0" x2="2.0" y2="200.0" stroke="rgba(180,255,200,0.55)" stroke-width="1.15" stroke-linecap="round"/><line x1="10.7" y1="183.4" x2="2.8" y2="182.7" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="12.9" y1="167.0" x2="5.0" y2="165.6" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="16.5" y1="150.8" x2="8.7" y2="148.8" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="21.5" y1="135.0" x2="13.9" y2="132.3" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="27.8" y1="119.7" x2="20.6" y2="116.3" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="40.7" y1="108.0" x2="28.5" y2="101.0" stroke="rgba(180,255,200,0.55)" stroke-width="1.15" stroke-linecap="round"/><line x1="44.4" y1="91.0" x2="37.8" y2="86.4" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="54.5" y1="77.9" x2="48.3" y2="72.7" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="65.6" y1="65.6" x2="60.0" y2="60.0" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="77.9" y1="54.5" x2="72.7" y2="48.3" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="91.0" y1="44.4" x2="86.4" y2="37.8" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="108.0" y1="40.7" x2="101.0" y2="28.5" stroke="rgba(180,255,200,0.55)" stroke-width="1.15" stroke-linecap="round"/><line x1="119.7" y1="27.8" x2="116.3" y2="20.6" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="135.0" y1="21.5" x2="132.3" y2="13.9" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="150.8" y1="16.5" x2="148.8" y2="8.7" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="167.0" y1="12.9" x2="165.6" y2="5.0" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/><line x1="183.4" y1="10.7" x2="182.7" y2="2.8" stroke="rgba(180,255,200,0.25)" stroke-width="0.55" stroke-linecap="round"/></g>
+              <g class="hud-ticks-inner"><line x1="200.0" y1="96.0" x2="200.0" y2="86.0" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="218.8" y1="93.6" x2="219.8" y2="87.7" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="236.9" y1="98.5" x2="239.0" y2="92.9" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="252.0" y1="109.9" x2="257.0" y2="101.3" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="269.4" y1="117.3" x2="273.3" y2="112.7" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="282.7" y1="130.6" x2="287.3" y2="126.7" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="290.1" y1="148.0" x2="298.7" y2="143.0" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="301.5" y1="163.1" x2="307.1" y2="161.0" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="306.4" y1="181.2" x2="312.3" y2="180.2" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="304.0" y1="200.0" x2="314.0" y2="200.0" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="306.4" y1="218.8" x2="312.3" y2="219.8" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="301.5" y1="236.9" x2="307.1" y2="239.0" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="290.1" y1="252.0" x2="298.7" y2="257.0" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="282.7" y1="269.4" x2="287.3" y2="273.3" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="269.4" y1="282.7" x2="273.3" y2="287.3" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="252.0" y1="290.1" x2="257.0" y2="298.7" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="236.9" y1="301.5" x2="239.0" y2="307.1" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="218.8" y1="306.4" x2="219.8" y2="312.3" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="200.0" y1="304.0" x2="200.0" y2="314.0" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="181.2" y1="306.4" x2="180.2" y2="312.3" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="163.1" y1="301.5" x2="161.0" y2="307.1" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="148.0" y1="290.1" x2="143.0" y2="298.7" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="130.6" y1="282.7" x2="126.7" y2="287.3" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="117.3" y1="269.4" x2="112.7" y2="273.3" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="109.9" y1="252.0" x2="101.3" y2="257.0" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="98.5" y1="236.9" x2="92.9" y2="239.0" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="93.6" y1="218.8" x2="87.7" y2="219.8" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="96.0" y1="200.0" x2="86.0" y2="200.0" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="93.6" y1="181.2" x2="87.7" y2="180.2" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="98.5" y1="163.1" x2="92.9" y2="161.0" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="109.9" y1="148.0" x2="101.3" y2="143.0" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="117.3" y1="130.6" x2="112.7" y2="126.7" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="130.6" y1="117.3" x2="126.7" y2="112.7" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="148.0" y1="109.9" x2="143.0" y2="101.3" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="163.1" y1="98.5" x2="161.0" y2="92.9" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/><line x1="181.2" y1="93.6" x2="180.2" y2="87.7" stroke="rgba(95,224,138,0.35)" stroke-width="0.7" stroke-linecap="round"/></g>
+              <g class="hud-brackets"><path d="M 311.7,77.0 L 318.8,81.2 L 323.0,88.3" fill="none" stroke="rgba(180,255,200,0.5)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 323.0,311.7 L 318.8,318.8 L 311.7,323.0" fill="none" stroke="rgba(180,255,200,0.5)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 88.3,323.0 L 81.2,318.8 L 77.0,311.7" fill="none" stroke="rgba(180,255,200,0.5)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M 77.0,88.3 L 81.2,81.2 L 88.3,77.0" fill="none" stroke="rgba(180,255,200,0.5)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></g>
+              <g class="hud-spin-a">
+                <circle cx="200" cy="200" r="174" fill="none" stroke="rgba(95,224,138,0.55)" stroke-width="1.4" stroke-dasharray="52 220 18 90" stroke-linecap="round"/>
+                <circle cx="200" cy="200" r="174" fill="none" stroke="rgba(180,255,200,0.28)" stroke-width="0.7" stroke-dasharray="8 40" stroke-dashoffset="80"/>
+              </g>
+              <g class="hud-spin-b">
+                <circle cx="200" cy="200" r="138" fill="none" stroke="rgba(180,255,200,0.5)" stroke-width="1.15" stroke-dasharray="36 80 10 140" stroke-linecap="round"/>
+              </g>
+              <g class="hud-spin-c">
+                <circle cx="200" cy="200" r="96" fill="none" stroke="rgba(95,224,138,0.45)" stroke-width="1.2" stroke-dasharray="24 48 6 90" stroke-linecap="round"/>
+                <circle cx="200" cy="200" r="64" fill="none" stroke="rgba(180,255,200,0.35)" stroke-width="0.9" stroke-dasharray="16 28 4 50" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <div class="orb">
               <div class="orb-ring"></div>
               <div class="orb-ring two"></div>
               <div class="orb-core"></div>
             </div>
+            <div class="hud-readout hud-tl" id="hudTime">--:--</div>
+            <div class="hud-readout hud-tr" id="hudDate">---</div>
+            <div class="hud-readout hud-bl" id="hudNet">Online</div>
+            <div class="hud-readout hud-br" id="hudSys">Local</div>
+        </div>
+          <div class="ai-empty" id="aiEmpty">
             <div>
-              <div class="ai-greet" id="aiGreet">Good evening.</div>
-              <div class="ai-sub" style="margin-top:8px">Speak or type. I work offline, and I can search the web when you’re online.</div>
+              <div class="ai-greet" id="aiGreet">Good evening, Deshawn. How may I assist you?</div>
+              <div class="ai-sub" style="margin-top:8px">Speak or type. I am at your service offline, and I can search the web when you are online.</div>
             </div>
           </div>
           <div class="transcript" id="transcript">
@@ -3511,6 +3713,30 @@ This app was installed from the mock App Store.</textarea>
             </div>
           </div>
 
+
+          <div class="win" id="win-terminal" data-app="terminal" style="left:200px;top:36px;width:640px;height:400px;">
+            <div class="rh n"></div><div class="rh s"></div><div class="rh e"></div><div class="rh w"></div>
+            <div class="rh nw"></div><div class="rh ne"></div><div class="rh sw"></div><div class="rh se"></div>
+            <div class="titlebar" data-drag>
+              <svg class="wicon" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#010805" stroke="#3dcf7a" stroke-width="2"/><path d="M12 18l8 6-8 6" fill="none" stroke="#8fe9a8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 30h12" stroke="#5fe08a" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <div class="wtitle">Terminal</div>
+              <div class="caption">
+                <button class="cap min" type="button" aria-label="Minimize" data-act="min"><svg viewBox="0 0 10 10"><path d="M1 8h8" stroke="currentColor" stroke-width="1.2"/></svg></button>
+                <button class="cap max" type="button" aria-label="Maximize" data-act="max"><svg class="icon-max" viewBox="0 0 10 10"><rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.1"/></svg><svg class="icon-restore" viewBox="0 0 10 10"><rect x="1" y="3" width="5.5" height="5.5" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M3.2 3V1.8h5.5V7.3H7.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></button>
+                <button class="cap close" type="button" aria-label="Close" data-act="close"><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2L2 8" stroke="currentColor" stroke-width="1.3"/></svg></button>
+              </div>
+            </div>
+            <div class="win-body">
+              <div class="term">
+                <div class="term-log" id="termLog"></div>
+                <div class="term-line">
+                  <span class="term-prompt" id="termPrompt">C:\&gt;</span>
+                  <input class="term-in" id="termIn" type="text" autocomplete="off" spellcheck="false" aria-label="Command line" />
+                </div>
+              </div>
+            </div>
+          </div>
+
           <!-- BROWSER -->
           <div class="win win-browser-ddg" id="win-browser" data-app="browser" style="left:140px;top:16px;width:700px;height:336px;">
             <div class="rh n"></div><div class="rh s"></div><div class="rh e"></div><div class="rh w"></div>
@@ -3689,7 +3915,16 @@ This app was installed from the mock App Store.</textarea>
                 </svg>
               </div>
               <div class="s-node">
-                <div class="tb-orb" aria-hidden="true">
+                <div class="tb-orb" id="tbOrb" aria-hidden="true">
+                  <svg class="tb-hud" viewBox="0 0 56 56">
+                    <circle cx="28" cy="28" r="25.5" fill="none" stroke="rgba(95,224,138,0.22)" stroke-width="0.6"/>
+                    <g class="tb-spin-a">
+                      <circle cx="28" cy="28" r="25" fill="none" stroke="rgba(95,224,138,0.45)" stroke-width="0.8" stroke-dasharray="10 22 4 16" stroke-linecap="round"/>
+                    </g>
+                    <g class="tb-spin-b">
+                      <circle cx="28" cy="28" r="20.5" fill="none" stroke="rgba(180,255,200,0.32)" stroke-width="0.7" stroke-dasharray="7 14 3 18" stroke-linecap="round"/>
+                    </g>
+                  </svg>
                   <div class="orb-ring two"></div>
                   <div class="orb-ring"></div>
                   <div class="orb-core"></div>
@@ -4025,11 +4260,33 @@ This app was installed from the mock App Store.</textarea>
     const h12 = h % 12 || 12;
     return h12 + ":" + m + " " + (am ? "AM" : "PM");
   }
+  function userName() {
+    try {
+      if (typeof account !== "undefined" && account && account.name) {
+        var n = String(account.name).trim();
+        if (n) return n;
+      }
+    } catch (err) {}
+    return "Deshawn";
+  }
   function greetWord(d) {
-    const h = d.getHours();
-    if (h < 12) return "Good morning.";
-    if (h < 17) return "Good afternoon.";
-    return "Good evening.";
+    const h = (d || new Date()).getHours();
+    var part = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+    return part + ", " + userName() + ". How may I assist you?";
+  }
+  function updateHudReadouts(d) {
+    var tEl = document.getElementById("hudTime");
+    if (!tEl) return;
+    d = d || new Date();
+    tEl.textContent = formatTime(d, true);
+    var dateEl = document.getElementById("hudDate");
+    if (dateEl) dateEl.textContent = d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    var on = navigator.onLine !== false;
+    try { if (typeof wifiOn === "function" && !wifiOn()) on = false; } catch (err) {}
+    var net = document.getElementById("hudNet");
+    if (net) net.textContent = on ? "Online" : "Offline";
+    var sys = document.getElementById("hudSys");
+    if (sys) sys.textContent = "Local";
   }
   function updateClocks() {
     const d = new Date();
@@ -4051,6 +4308,7 @@ This app was installed from the mock App Store.</textarea>
     var sbTime = $("#sbTime");
     if (sbTime) sbTime.textContent = timePlain;
     if (aiGreet && !aiGreet.dataset.locked) aiGreet.textContent = greetWord(d);
+    if (typeof updateHudReadouts === "function") updateHudReadouts(d);
   }
   updateClocks();
   setInterval(updateClocks, 1000);
@@ -4189,7 +4447,7 @@ This app was installed from the mock App Store.</textarea>
   /* ---------- Windows ---------- */
   let zTop = 20;
   const peekEnabled = { value: true };
-  const apps = ["browser", "files", "notepad", "settings", "tools"];
+  const apps = ["browser", "files", "notepad", "settings", "tools", "terminal"];
   var browserEngine = "ddg";
 
   function winIdFor(app) {
@@ -4250,6 +4508,10 @@ This app was installed from the mock App Store.</textarea>
     hideTaskbar();
     if (app === "browser" && typeof ddgOnOpen === "function") ddgOnOpen();
     if (app === "offgrid" && typeof refreshOgNet === "function") refreshOgNet();
+    if (app === "terminal") {
+      if (typeof initTerminal === "function") initTerminal();
+      setTimeout(function () { if (typeof termFocus === "function") termFocus(); }, 40);
+    }
   }
   function closeWin(app) {
     const w = winEl(app);
@@ -5487,12 +5749,16 @@ This app was installed from the mock App Store.</textarea>
     aiEmpty.classList.add("hidden");
     transcript.classList.add("on");
     $("#suggestions").classList.add("hidden");
+    if ($("#aiScreen")) $("#aiScreen").classList.add("is-chat");
   }
   function resetChat() {
     log.innerHTML = "";
     transcript.classList.remove("on");
     aiEmpty.classList.remove("hidden");
     if ($("#togSug").classList.contains("on")) $("#suggestions").classList.remove("hidden");
+    if ($("#aiScreen")) $("#aiScreen").classList.remove("is-chat");
+    if (typeof cancelAiSpeech === "function") cancelAiSpeech();
+    if (typeof setHudState === "function") setHudState("idle");
   }
   $("#newChat").addEventListener("click", resetChat);
 
@@ -5507,14 +5773,16 @@ This app was installed from the mock App Store.</textarea>
   function addTyping() {
     const el = document.createElement("div");
     el.className = "msg ai";
-    el.innerHTML = '<div class="who">' + OS_NAME + '</div><div class="typing"><i></i><i></i><i></i></div>';
+    el.innerHTML = '<div class="who">Assistant</div><div class="typing"><i></i><i></i><i></i></div>';
     log.appendChild(el);
     transcript.scrollTop = transcript.scrollHeight;
     return el;
   }
   function fillAi(el, text) {
-    el.innerHTML = '<div class="who">' + OS_NAME + "</div>" + escapeHtml(text).replace(/\n/g, "<br>");
+    el.innerHTML = '<div class="who">Assistant</div>' + escapeHtml(text).replace(/\n/g, "<br>");
     transcript.scrollTop = transcript.scrollHeight;
+    if (typeof speakAi === "function") speakAi(text);
+    else if (typeof setHudState === "function") setHudState("idle");
   }
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -5611,6 +5879,124 @@ This app was installed from the mock App Store.</textarea>
     return fallbacks[hash];
   }
 
+
+  /* Voice output (t123) */
+  var voiceOn = true;
+  var aiVoice = null;
+  var aiUtter = null;
+  function isVoiceOn() { return voiceOn !== false; }
+  function loadVoicePref() {
+    try {
+      var v = localStorage.getItem((typeof LS !== "undefined" && LS.voice) || "emerald.voice");
+      if (v === "off" || v === "0" || v === "false") voiceOn = false;
+      else voiceOn = true;
+    } catch (err) { voiceOn = true; }
+    syncVoiceToggle();
+  }
+  function setVoiceOn(on) {
+    voiceOn = !!on;
+    try { localStorage.setItem((typeof LS !== "undefined" && LS.voice) || "emerald.voice", voiceOn ? "on" : "off"); } catch (err) {}
+    if (!voiceOn) cancelAiSpeech();
+    syncVoiceToggle();
+  }
+  function syncVoiceToggle() {
+    var btn = $("#voiceToggle");
+    if (!btn) return;
+    btn.classList.toggle("is-muted", !voiceOn);
+    btn.setAttribute("aria-pressed", voiceOn ? "false" : "true");
+    btn.setAttribute("aria-label", voiceOn ? "Mute voice replies" : "Unmute voice replies");
+    btn.title = voiceOn ? "Voice replies on" : "Voice replies muted";
+    var lab = $("#voiceToggleLabel");
+    if (lab) lab.textContent = voiceOn ? "Voice" : "Muted";
+  }
+  function pickAiVoice() {
+    if (!window.speechSynthesis) return null;
+    var voices = [];
+    try { voices = speechSynthesis.getVoices() || []; } catch (err) { return null; }
+    if (!voices.length) return null;
+    var en = voices.filter(function (v) { return /^en([-_]|$)/i.test(v.lang || ""); });
+    var pool = en.length ? en : voices;
+    var prefer = [/google uk english male/i, /microsoft (david|mark|george|guy)/i, /\bdaniel\b/i, /\balex\b/i, /\bdavid\b/i, /uk english male/i, /english male/i, /male.*en/i];
+    var i, j, v, label;
+    for (i = 0; i < prefer.length; i++) {
+      for (j = 0; j < pool.length; j++) {
+        v = pool[j];
+        label = (v.name || "") + " " + (v.lang || "");
+        if (prefer[i].test(label)) return v;
+      }
+    }
+    for (j = 0; j < pool.length; j++) {
+      label = ((pool[j].name || "") + " " + (pool[j].lang || "")).toLowerCase();
+      if (label.indexOf("female") === -1 && label.indexOf("woman") === -1 && label.indexOf("zira") === -1 && label.indexOf("samantha") === -1) {
+        if (/male|david|daniel|mark|george|guy|alex/.test(label) || /en-gb/i.test(pool[j].lang || "")) return pool[j];
+      }
+    }
+    return pool[0] || voices[0] || null;
+  }
+  function refreshAiVoice() {
+    try { aiVoice = pickAiVoice(); } catch (err) { aiVoice = null; }
+  }
+  function setHudState(state) {
+    var hud = $("#aiHud");
+    var orb = $("#tbOrb") || document.querySelector(".tb-orb");
+    [hud, orb].forEach(function (el) {
+      if (!el) return;
+      el.classList.toggle("is-listen", state === "listen");
+      el.classList.toggle("is-speak", state === "speak");
+    });
+  }
+  function cancelAiSpeech() {
+    try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (err) {}
+    aiUtter = null;
+  }
+  function speakAi(text) {
+    if (!isVoiceOn() || shot) {
+      setHudState(listening ? "listen" : "idle");
+      return;
+    }
+    if (!window.speechSynthesis) {
+      setHudState(listening ? "listen" : "idle");
+      return;
+    }
+    var said = String(text || "").replace(/\s+/g, " ").trim();
+    if (!said) {
+      setHudState(listening ? "listen" : "idle");
+      return;
+    }
+    try {
+      cancelAiSpeech();
+      if (!aiVoice) refreshAiVoice();
+      var u = new SpeechSynthesisUtterance(said);
+      if (aiVoice) u.voice = aiVoice;
+      u.lang = (aiVoice && aiVoice.lang) || "en-US";
+      u.rate = 0.96;
+      u.pitch = 0.92;
+      try { if (typeof qsState !== "undefined" && qsState && typeof qsState.volume === "number") u.volume = Math.max(0, Math.min(1, qsState.volume / 100)); } catch (err) {}
+      u.onstart = function () { setHudState("speak"); };
+      u.onend = function () { if (aiUtter === u) aiUtter = null; setHudState(listening ? "listen" : "idle"); };
+      u.onerror = function () { if (aiUtter === u) aiUtter = null; setHudState(listening ? "listen" : "idle"); };
+      aiUtter = u;
+      setHudState("speak");
+      speechSynthesis.speak(u);
+    } catch (err) {
+      setHudState(listening ? "listen" : "idle");
+    }
+  }
+  function initVoiceUi() {
+    loadVoicePref();
+    refreshAiVoice();
+    if (window.speechSynthesis) {
+      try { speechSynthesis.addEventListener("voiceschanged", refreshAiVoice); } catch (err) {
+        try { speechSynthesis.onvoiceschanged = refreshAiVoice; } catch (e2) {}
+      }
+    }
+    var btn = $("#voiceToggle");
+    if (btn && !btn.dataset.bound) {
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", function () { setVoiceOn(!isVoiceOn()); });
+    }
+  }
+
   function ask(text) {
     const q = (text || "").trim();
     if (!q) return;
@@ -5618,6 +6004,8 @@ This app was installed from the mock App Store.</textarea>
     prompt.value = "";
     sendBtn.disabled = true;
     const el = addTyping();
+    if (typeof cancelAiSpeech === "function") cancelAiSpeech();
+    if (typeof setHudState === "function") setHudState("speak");
     const delay = shot ? 0 : 420 + Math.min(600, q.length * 12);
     setTimeout(function () { fillAi(el, replyFor(q)); }, delay);
   }
@@ -5644,6 +6032,7 @@ This app was installed from the mock App Store.</textarea>
     micBtn.classList.remove("listening");
     micBtn.setAttribute("aria-pressed", "false");
     if (rec) { try { rec.stop(); } catch (err) {} }
+    if (typeof setHudState === "function") setHudState(aiUtter ? "speak" : "idle");
   }
   function startVoice() {
     if (!SR) {
@@ -5660,6 +6049,8 @@ This app was installed from the mock App Store.</textarea>
         listening = true;
         micBtn.classList.add("listening");
         micBtn.setAttribute("aria-pressed", "true");
+        if (typeof cancelAiSpeech === "function") cancelAiSpeech();
+        if (typeof setHudState === "function") setHudState("listen");
         setVoice("Listening…");
       };
       rec.onresult = function (ev) {
@@ -5699,6 +6090,7 @@ This app was installed from the mock App Store.</textarea>
     }
   }
   micBtn.addEventListener("click", startVoice);
+  initVoiceUi();
 
   window.addEventListener("keydown", function (e) {
     if (!unlocked) return;
@@ -5729,7 +6121,8 @@ This app was installed from the mock App Store.</textarea>
     tbStay: "emerald.tbStay",
     apps: "emerald.installedApps",
     fsHidden: "emerald.fsHidden",
-    setMocks: "emerald.setMocks"
+    setMocks: "emerald.setMocks",
+    voice: "emerald.voice"
   };
   var SETTINGS_ROOT_ORIG = { vis: "", line: "", hit: "" };
   var toolsInstalled = false;
@@ -5981,6 +6374,7 @@ This app was installed from the mock App Store.</textarea>
       { id: "files", name: "Files", kind: "app", hint: "This PC and Local Disk (C:)" },
       { id: "notepad", name: "Notepad", kind: "app", hint: "Notes root" },
       { id: "settings", name: "Settings", kind: "app", hint: "System root" },
+      { id: "terminal", name: "Terminal", kind: "app", hint: "Command Prompt · cmd" },
       { id: "home", name: "Home", kind: "home", hint: "Show the desktop" },
       { id: "play", name: "Play Store", kind: "app", hint: "Get mock Android-style apps" },
       { id: "appstore", name: "App Store", kind: "app", hint: "Get mock iPhone and iPad apps" }
@@ -6791,6 +7185,11 @@ This app was installed from the mock App Store.</textarea>
   function openFsItem(n) {
     if (!n) return;
     if (n.type === "folder") return fsOpen(n.id);
+    if (n.id === "cmd" || n.id === "powershell" || /^(cmd|powershell)\.exe$/i.test(n.name || "")) {
+      goTo(1, true);
+      openWin("terminal");
+      return;
+    }
     if (isInstallerFile(n)) {
       if (n.kind === "windows" || /\.exe$/i.test(n.name || "")) { openDownload({ kind: "windows", name: n.name, id: n.id, appId: n.appId }); return; }
       if (n.kind === "apk" || /\.apk$/i.test(n.name || "")) { openDownload({ kind: "apk", name: n.name, id: n.id, appId: n.appId }); return; }
@@ -7903,6 +8302,346 @@ This app was installed from the mock App Store.</textarea>
     }
   }
 
+
+  var termCwd = "user";
+  var termHist = [];
+  var termHistIdx = -1;
+  var termDraft = "";
+  var termReady = false;
+
+  function termUser() {
+    return (typeof fsUserName === "function") ? fsUserName() : ((account && account.name) || "Deshawn");
+  }
+  function termPromptText() {
+    var p = (typeof fsWinPath === "function") ? fsWinPath(termCwd) : "C:\\";
+    if (!p) p = "C:\\";
+    return p + ">";
+  }
+  function termResetCwd() {
+    var id = (typeof fsResolvePath === "function") ? fsResolvePath("%USERPROFILE%") : null;
+    termCwd = (id && fs && fs.nodes[id]) ? id : (fs && fs.nodes.user ? "user" : "c");
+  }
+  function termPaintPrompt() {
+    var el = $("#termPrompt");
+    if (el) el.textContent = termPromptText();
+  }
+  function termWrite(text) {
+    var log = $("#termLog");
+    if (!log) return;
+    if (text == null || text === "") return;
+    var d = document.createElement("div");
+    d.className = "term-block";
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
+  function termClear() {
+    var log = $("#termLog");
+    if (log) log.innerHTML = "";
+  }
+  function termBanner() {
+    termClear();
+    termWrite("Emerald OS [Version 11.22631.1]\n(c) Emerald OS. All rights reserved.\n");
+  }
+  function termFocus() {
+    var inp = $("#termIn");
+    if (inp) try { inp.focus(); } catch (err) {}
+  }
+  function termResolve(p) {
+    p = String(p || "").trim().replace(/^["']|["']$/g, "");
+    if (!p) return termCwd;
+    if (typeof fsExpandEnv === "function") p = fsExpandEnv(p);
+    p = p.replace(/\//g, "\\");
+    var low = p.toLowerCase();
+    if (low === "\\" || low === "/" ) return "c";
+    if (/^[a-z]:\\?$/i.test(p) || low === "c:" || low === "c:\\") return "c";
+    if (typeof fsResolvePath === "function" && (/^[a-z]:\\/i.test(p) || /^(this pc|storage)\\/i.test(low) || low === "this pc" || low === "storage")) {
+      return fsResolvePath(p);
+    }
+    if (p.charAt(0) === "\\") {
+      return (typeof fsWalkFrom === "function") ? fsWalkFrom("c", p.split("\\").filter(Boolean), true) : null;
+    }
+    return (typeof fsWalkFrom === "function") ? fsWalkFrom(termCwd, p.split("\\").filter(Boolean), true) : ((typeof fsResolvePath === "function") ? fsResolvePath(p) : null);
+  }
+  function termDirList(id, showAll) {
+    var n = fs && fs.nodes[id];
+    if (!n) return "The system cannot find the path specified.";
+    if (n.denied) return "Access is denied.";
+    if (n.type !== "folder") {
+      return " Directory of " + fsWinPath(n.parent || n.id) + "\n\n" + termDirLine(n) + "\n               1 File(s)\n";
+    }
+    var kids = (typeof fsChildren === "function") ? fsChildren(id) : [];
+    if (!showAll) kids = kids.filter(function (x) { return x && !x.hidden; });
+    kids = kids.slice().sort(function (a, b) {
+      if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
+      return a.name.localeCompare(b.name);
+    });
+    var lines = [" Volume in drive C is Emerald", " Directory of " + fsWinPath(id), ""];
+    var files = 0, dirs = 0;
+    kids.forEach(function (x) {
+      lines.push(termDirLine(x));
+      if (x.type === "folder") dirs += 1; else files += 1;
+    });
+    lines.push("               " + files + " File(s)");
+    lines.push("               " + dirs + " Dir(s)");
+    return lines.join("\n");
+  }
+  function termDirLine(n) {
+    var stamp = "12/03/2026  02:30 AM";
+    if (n.type === "folder") return stamp + "    <DIR>          " + n.name;
+    var sz = (n.size || "").toString();
+    var pad = "               ";
+    return stamp + "    " + (pad + sz).slice(-15) + " " + n.name;
+  }
+  function termType(id) {
+    var n = fs && fs.nodes[id];
+    if (!n) return "The system cannot find the file specified.";
+    if (n.denied) return "Access is denied.";
+    if (n.type === "folder") return "Access is denied.";
+    if (typeof isTextFile === "function" && isTextFile(n)) {
+      return n.content != null ? String(n.content) : "";
+    }
+    if (n.mime === "text" || n.content != null && n.mime !== "exe" && n.mime !== "bin") {
+      return n.content != null ? String(n.content) : "";
+    }
+    return "This is a mock binary file and can’t be displayed.";
+  }
+  function termMkdir(name) {
+    name = String(name || "").trim().replace(/^["']|["']$/g, "");
+    if (!name) return "The syntax of the command is incorrect.";
+    if (/[\\/:*?"<>|]/.test(name)) return "The syntax of the command is incorrect.";
+    var parent = fs.nodes[termCwd];
+    if (!parent || parent.denied) return "Access is denied.";
+    if (typeof fsCanWrite === "function" && !fsCanWrite(termCwd)) return "Access is denied.";
+    var kids = (typeof fsChildren === "function") ? fsChildren(termCwd) : [];
+    if (kids.some(function (n) { return n && n.name.toLowerCase() === name.toLowerCase(); }))
+      return "A subdirectory or file " + name + " already exists.";
+    var id = (typeof fsNewId === "function") ? fsNewId("dir") : ("dir" + Date.now());
+    fs.nodes[id] = { id: id, name: name, type: "folder", parent: termCwd, children: [], writable: true, builtin: false };
+    parent.children = parent.children || [];
+    parent.children.push(id);
+    if (typeof saveFs === "function") saveFs();
+    if (typeof renderFiles === "function") renderFiles();
+    return "";
+  }
+  function termWriteFile(spec, text, append) {
+    spec = String(spec || "").trim().replace(/^["']|["']$/g, "");
+    if (!spec) return "The syntax of the command is incorrect.";
+    var parts = spec.replace(/\//g, "\\").split("\\");
+    var name = parts.pop();
+    var dirId = termCwd;
+    if (parts.length) {
+      dirId = termResolve(parts.join("\\"));
+      if (!dirId || !fs.nodes[dirId] || fs.nodes[dirId].type !== "folder") return "The system cannot find the path specified.";
+    }
+    if (typeof fsCanWrite === "function" && !fsCanWrite(dirId)) return "Access is denied.";
+    var kids = (typeof fsChildren === "function") ? fsChildren(dirId) : [];
+    var existing = null;
+    kids.forEach(function (n) { if (n && n.name.toLowerCase() === name.toLowerCase()) existing = n; });
+    if (existing) {
+      if (existing.type === "folder") return "Access is denied.";
+      if (typeof fsCanWrite === "function" && !fsCanWrite(existing.id)) return "Access is denied.";
+      existing.content = append ? String(existing.content || "") + text : text;
+      existing.mime = existing.mime || "text";
+      if (typeof saveFs === "function") saveFs();
+      if (typeof renderFiles === "function") renderFiles();
+      return "";
+    }
+    var id = (typeof fsNewId === "function") ? fsNewId("f") : ("f" + Date.now());
+    fs.nodes[id] = { id: id, name: name, type: "file", parent: dirId, writable: true, builtin: false, mime: "text", content: text, size: String(text.length) + " bytes" };
+    fs.nodes[dirId].children = fs.nodes[dirId].children || [];
+    fs.nodes[dirId].children.push(id);
+    if (typeof saveFs === "function") saveFs();
+    if (typeof renderFiles === "function") renderFiles();
+    return "";
+  }
+  function termStart(arg) {
+    arg = String(arg || "").trim().replace(/^["']|["']$/g, "");
+    if (!arg || arg === ".") {
+      goTo(1, true);
+      openWin("files");
+      if (termCwd && typeof fsOpen === "function") fsOpen(termCwd);
+      return "";
+    }
+    if (/^home$/i.test(arg)) { if (typeof goHome === "function") goHome(); return ""; }
+    var app = (typeof parseAppName === "function") ? parseAppName("open " + arg) : null;
+    if (app === "home") { if (typeof goHome === "function") goHome(); return ""; }
+    if (app) {
+      goTo(1, true);
+      if (app === "chrome") openBrowser(null, "chrome");
+      else if (app === "ddg") openBrowser(null, "ddg");
+      else openWin(app);
+      return "";
+    }
+    var id = termResolve(arg);
+    if (id && fs && fs.nodes[id]) {
+      goTo(1, true);
+      if (typeof openFsItem === "function") openFsItem(fs.nodes[id]);
+      else { openWin("files"); if (typeof fsOpen === "function") fsOpen(id); }
+      return "";
+    }
+    return "The system cannot find the file " + arg + ".";
+  }
+  function termHelp() {
+    return [
+      "For more information on a command, see the list below.",
+      "",
+      "CD             Displays the name of or changes the current directory.",
+      "CHDIR          Same as CD.",
+      "CLS            Clears the screen.",
+      "DATE           Displays the date.",
+      "DIR            Displays a list of files and subdirectories.",
+      "ECHO           Displays a message, or writes one to a file with > or >>.",
+      "EXIT           Quits the Terminal window.",
+      "HELP           Provides help information for commands.",
+      "HOME           Returns to the desktop.",
+      "LS             Same as DIR.",
+      "MKDIR          Creates a directory.",
+      "MD             Same as MKDIR.",
+      "OPEN           Opens an app or a file (same as START).",
+      "START          Starts an app or opens Files (start notepad, start .).",
+      "TIME           Displays the time.",
+      "TYPE           Displays the contents of a text file.",
+      "CAT            Same as TYPE.",
+      "VER            Displays the Emerald OS version.",
+      "WHOAMI         Displays the current user name."
+    ].join("\n");
+  }
+  function termRest(raw, cmd) {
+    return raw.replace(new RegExp("^" + cmd + "\\b", "i"), "").trim();
+  }
+  function termExec(line) {
+    line = String(line == null ? "" : line);
+    var raw = line.replace(/^\s+/, "");
+    var prompt = termPromptText();
+    termWrite(prompt + raw);
+    if (!raw) { termPaintPrompt(); return ""; }
+    if (termHist[termHist.length - 1] !== raw) termHist.push(raw);
+    termHistIdx = termHist.length;
+    termDraft = "";
+
+    var redir = raw.match(/^(.*?)(?:\s*)(>>|>)\s*(.+)$/);
+    if (redir) {
+      var left = redir[1].trim();
+      var mode = redir[2];
+      var dest = redir[3].trim();
+      var payload = "";
+      if (/^echo\b/i.test(left)) {
+        payload = termRest(left, "echo");
+        if (payload === "on" || payload === "off") payload = "";
+        if (payload.charAt(0) === "." ) { /* keep */ }
+      } else {
+        payload = termRunCore(left) || "";
+      }
+      if (payload == null) payload = "";
+      if (typeof payload !== "string") payload = String(payload);
+      if (!payload.endsWith("\n") && payload !== "") payload += "\n";
+      var werr = termWriteFile(dest, payload, mode === ">>");
+      if (werr) termWrite(werr);
+      termPaintPrompt();
+      return werr || "";
+    }
+
+    var out = termRunCore(raw);
+    if (out) termWrite(out);
+    termPaintPrompt();
+    return out || "";
+  }
+  function termRunCore(raw) {
+    var m = raw.match(/^(\S+)(?:\s+([\s\S]*))?$/);
+    var cmd = m ? m[1].toLowerCase() : "";
+    var arg = m && m[2] ? m[2].trim() : "";
+    if (cmd === "cd" || cmd === "chdir") {
+      if (/^\/d\s+/i.test(arg)) arg = arg.replace(/^\/d\s+/i, "");
+      if (!arg) return termPromptText().replace(/>$/, "");
+      var id = termResolve(arg);
+      if (!id || !fs || !fs.nodes[id]) return "The system cannot find the path specified.";
+      var n = fs.nodes[id];
+      if (n.denied) return "Access is denied.";
+      if (n.type !== "folder") return "The directory name is invalid.";
+      termCwd = id;
+      return "";
+    }
+    if (cmd === "dir" || cmd === "ls") {
+      var showAll = /\/a\b/i.test(arg);
+      var pathArg = arg.replace(/\/a\b/ig, "").trim();
+      var id = pathArg ? termResolve(pathArg) : termCwd;
+      if (!id || !fs || !fs.nodes[id]) return "The system cannot find the path specified.";
+      if (fs.nodes[id].denied) return "Access is denied.";
+      return termDirList(id, showAll);
+    }
+    if (cmd === "type" || cmd === "cat") {
+      if (!arg) return "The syntax of the command is incorrect.";
+      var tid = termResolve(arg.replace(/^["']|["']$/g, ""));
+      return termType(tid);
+    }
+    if (cmd === "mkdir" || cmd === "md") {
+      if (!arg) return "The syntax of the command is incorrect.";
+      return termMkdir(arg);
+    }
+    if (cmd === "echo") {
+      if (arg === "") return "ECHO is on.";
+      return arg;
+    }
+    if (cmd === "cls" || cmd === "clear") { termClear(); return ""; }
+    if (cmd === "help") return termHelp();
+    if (cmd === "ver") return "Emerald OS [Version 11.22631.1]";
+    if (cmd === "date") {
+      var d = new Date();
+      return "The current date is: " + d.toLocaleDateString("en-US", { weekday: "short", month: "2-digit", day: "2-digit", year: "numeric" });
+    }
+    if (cmd === "time") {
+      var t = new Date();
+      return "The current time is: " + t.toLocaleTimeString("en-US", { hour12: true, hour: "numeric", minute: "2-digit", second: "2-digit" });
+    }
+    if (cmd === "whoami") {
+      var host = (typeof isAndroidShell === "function" && isAndroidShell()) ? "EMERALD-PHONE" : "EMERALD-PC";
+      return host + "\\" + termUser();
+    }
+    if (cmd === "home") { if (typeof goHome === "function") goHome(); return ""; }
+    if (cmd === "start" || cmd === "open") return termStart(arg);
+    if (cmd === "exit") { closeWin("terminal"); return ""; }
+    if (cmd === "pwd") return (typeof fsWinPath === "function" ? fsWinPath(termCwd) : "") || "";
+    return "'" + m[1] + "' is not recognized as an internal or external command,\noperable program or batch file.";
+  }
+  function initTerminal() {
+    if (termReady) return;
+    termReady = true;
+    termResetCwd();
+    termBanner();
+    termPaintPrompt();
+    var inp = $("#termIn");
+    if (!inp) return;
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        e.stopPropagation();
+        var v = inp.value;
+        inp.value = "";
+        termExec(v);
+        return;
+      }
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (!termHist.length) return;
+        if (termHistIdx === termHist.length) termDraft = inp.value;
+        if (termHistIdx > 0) termHistIdx -= 1;
+        inp.value = termHist[termHistIdx] || "";
+        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (err) {}
+        return;
+      }
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (termHistIdx < termHist.length) termHistIdx += 1;
+        inp.value = termHistIdx >= termHist.length ? termDraft : (termHist[termHistIdx] || "");
+        try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (err) {}
+        return;
+      }
+    });
+    var body = $(".term");
+    if (body) body.addEventListener("click", function () { termFocus(); });
+  }
+
   function initStoreApps() {
     captureFilesRoot();
     captureNotesRoot();
@@ -7920,6 +8659,7 @@ This app was installed from the mock App Store.</textarea>
     renderStorefronts();
     renderSettingsApps();
     initOffgridUi();
+    initTerminal();
   }
 
 
@@ -8258,6 +8998,7 @@ This app was installed from the mock App Store.</textarea>
     loadQs();
     loadNotifs();
     loadFs();
+    if (typeof termResetCwd === "function") { termResetCwd(); termPaintPrompt(); }
     loadToolsState();
     phoneLinked = lsGet(LS.phone, false) === true;
     setPhoneLinked(phoneLinked, false);
@@ -8480,7 +9221,7 @@ This app was installed from the mock App Store.</textarea>
     if (app === "web" || app === "ddg" || app === "chrome" || app === "browser" || app === "clearday" || app === "play" || app === "appstore") return "web";
     if (app === "files" || app === "leaf") return "files";
     if (app === "notepad" || app === "notes" || app === "journal") return "notes";
-    if (app === "settings" || app === "system" || app === "tools" || app === "clock") return "system";
+    if (app === "settings" || app === "system" || app === "tools" || app === "clock" || app === "terminal") return "system";
     return app;
   }
 
@@ -8493,6 +9234,7 @@ This app was installed from the mock App Store.</textarea>
     if (/off\s*grid(\s+ai)?|\boffgrid\b|\bogam\b/.test(l)) return "offgrid";
     if (/clearday|clear day|weather/.test(l)) return "clearday";
     if (/emerald tools|\btools\b/.test(l)) return "tools";
+    if (/\b(terminal|command prompt|powershell)\b|\bcmd\b/.test(l)) return "terminal";
     if (/(google\s+)?chrome/.test(l)) return "chrome";
     if (/duckduckgo|\bddg\b|browser/.test(l)) return "ddg";
     if (/\bfiles\b|file manager|explorer|folders?|documents/.test(l)) return "files";
@@ -8509,21 +9251,21 @@ This app was installed from the mock App Store.</textarea>
     const date = d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
 
     if (/^(hi|hello|hey|yo|sup)\b/.test(l))
-      return "Hey. I’m right here — what do you need?";
+      return greetWord(new Date());
     if (/help|what can you do|what do you do/.test(l))
-      return "I work on this machine, even without a connection. I can open or close apps, search files, change Wi-Fi, Bluetooth, volume, brightness, night light, peek, and wallpaper, add a notification, summarize the page in the Browser, search the web with DuckDuckGo, tell you what you downloaded, and lock the PC. I’m the assistant on this device — not a cloud model.";
+      return "I remain at your service on this machine, even without a connection. I can open or close apps, search files, change Wi-Fi, Bluetooth, volume, brightness, night light, peek, and wallpaper, add a notification, summarize the page in the Browser, search the web with DuckDuckGo, tell you what you downloaded, and lock the device. Simply tell me what you need.";
     if (/who are you|your name|what are you|called/.test(l))
-      return "I’m the assistant on " + OS_NAME + ". I run on this machine and I can actually do things here — open apps, change settings, search files. I work offline, and I can search the web in DuckDuckGo when you’re online.";
+      return "I am the assistant on " + OS_NAME + ". I run on this machine and can open apps, change settings, and search files. I work offline, and I can search the web in DuckDuckGo when we are online.";
     if (/how are you/.test(l))
-      return "Running locally, all quiet. How can I help?";
-    if (/thank/.test(l)) return "Anytime.";
+      return "All systems are running quietly, " + userName() + ". How may I assist you?";
+    if (/thank/.test(l)) return "You’re most welcome.";
     if (/joke|funny/.test(l))
-      return "I tried mining a punchline offline. All I got was a warm laptop and no Bitcoin.";
+      return "I considered mining a punchline offline. All I obtained was a warm laptop and no Bitcoin. Shall we try something more useful?";
     if (/\b(btc|bitcoin|mine|crypto)\b/.test(l))
-      return "I can’t mine Bitcoin, and a browser tab wouldn’t earn a sat anyway. I can keep you company while you think about better uses of a computer.";
+      return "I’m afraid I can’t mine Bitcoin, and a browser tab wouldn’t earn a satoshi anyway. I can keep you company while you consider a better use of this computer.";
 
     if (/time|date|today|clock/.test(l) && !/night/.test(l) && !/focus/.test(l))
-      return "It’s " + time + " on " + date + ".";
+      return "The time is " + time + " on " + date + ".";
 
     var stayM = l.match(/(?:keep|leave|set|make)?\s*(?:the )?taskbar(?: after double tap| stay| up| open| visible)?(?:\s+(?:to|for|up))?\s*(?:to\s*)?(\d{1,2})(?:\s*s(?:ec(?:onds?)?)?)?/) || l.match(/taskbar.*(\d{1,2})\s*s/);
     if (/until i click away|keep the taskbar up until|taskbar.*until.*(click|tap) away/.test(l)) {
@@ -8544,7 +9286,7 @@ This app was installed from the mock App Store.</textarea>
 
     if (/\block\b/.test(l) && /screen|pc|computer|device|now|$/.test(l) && !/bluetooth|block/.test(l) && !/unlock/.test(l)) {
       setTimeout(relock, 700);
-      return "Locking the screen now.";
+      return "Of course. Locking the screen now.";
     }
 
     if (/summar(y|ize)|what.?s on (this|the) page|describe (this|the) page|what (am i|are we) looking at/.test(l)) {
@@ -8555,10 +9297,10 @@ This app was installed from the mock App Store.</textarea>
       var dls = listDownloads();
       if (!dls.length) {
         setTimeout(function () { goTo(1, true); openWin("files"); setFilesView("downloads"); }, 300);
-        return "You don’t have any downloads yet. I opened Files → Downloads. You can get Emerald Tools or the Guide from the Emerald Store.";
+        return "You don’t have any downloads yet. I’ve opened Files → Downloads. You can get Emerald Tools or the Guide from the Emerald Store.";
       }
       setTimeout(function () { goTo(1, true); openWin("files"); setFilesView("downloads"); }, 300);
-      return "In Downloads: " + dls.map(function (n) { return n.name + (n.size ? " (" + n.size + ")" : ""); }).join(", ") + ".";
+      return "In Downloads I found: " + dls.map(function (n) { return n.name + (n.size ? " (" + n.size + ")" : ""); }).join(", ") + ".";
     }
 
     var closeM = l.match(/^(close|quit|exit)\s+(the\s+)?(.+)$/) || l.match(/^close\s+(.+)$/);
@@ -8570,17 +9312,17 @@ This app was installed from the mock App Store.</textarea>
           if (target === "chrome" || target === "ddg") closeWin("browser");
           else closeWin(target);
         }, 200);
-        return "Closing " + (target === "ddg" ? "the browser" : target === "tools" ? "Emerald Tools" : target) + ".";
+        return "Certainly. Closing " + (target === "ddg" ? "the browser" : target === "tools" ? "Emerald Tools" : target) + " now.";
       }
     }
 
     if (/go home|go to (the )?desktop|show (the )?desktop|back to (the )?desktop|return to (the )?desktop/.test(l)) {
       setTimeout(function () { goHome(); }, 250);
-      return (typeof isAndroidShell === "function" && isAndroidShell()) ? "Taking you to the home screen." : "Taking you to the desktop.";
+      return (typeof isAndroidShell === "function" && isAndroidShell()) ? "Certainly. Taking you to the home screen." : "Certainly. Returning you to the desktop.";
     }
 
     var pathAsk = l.match(/^(?:open|go to|show|browse)\s+(?:the\s+)?(.+?)(?:\s+(?:folder|directory))?$/) || l.match(/^(?:open|go to)\s+(c:\\.+)$/i);
-    if (pathAsk && !/play store|app store|settings|chrome|notepad|taskbar/.test(l) && !/(^|\s)(home|desktop)$/.test(l)) {
+    if (pathAsk && !/play store|app store|settings|chrome|notepad|taskbar|terminal|command prompt|powershell|\bcmd\b/.test(l) && !/(^|\s)(home|desktop)$/.test(l)) {
       var raw = pathAsk[1].replace(/^(the|my)\s+/, "");
       var aliases = {
         system32: "C:\\Windows\\System32",
@@ -8605,7 +9347,7 @@ This app was installed from the mock App Store.</textarea>
           if (fs.nodes[id].type === "folder") fsOpen(id);
           else if (typeof fsGoToPath === "function") fsGoToPath(fsWinPath(id));
         }, 250);
-        return "Opening " + ((typeof fsWinPath === "function" && fsWinPath(id)) || fsPath(id)) + " in Files.";
+        return "Right away. Opening " + ((typeof fsWinPath === "function" && fsWinPath(id)) || fsPath(id)) + " in Files now.";
       }
     }
     if (/show hidden (items|files)|hidden items/.test(l) && typeof setShowHidden === "function") {
@@ -8616,20 +9358,20 @@ This app was installed from the mock App Store.</textarea>
 
     if (/get (an? )?apps? from (the )?play|open (the )?play store/.test(l) && !/display/.test(l)) {
       setTimeout(function () { goTo(1, true); openPlayStore(); }, 250);
-      return "Opening the Play Store. It’s a mock catalog on this device — nothing is fetched from Google.";
+      return "Right away. Opening the Play Store. It’s a mock catalog on this device — nothing is fetched from Google.";
     }
     if (/get (an? )?apps? from (the )?app store|open (the )?app store/.test(l)) {
       setTimeout(function () { goTo(1, true); openAppStore(); }, 250);
-      return "Opening the App Store. It’s a mock iPhone and iPad catalog — nothing is fetched from Apple.";
+      return "Right away. Opening the App Store. It’s a mock iPhone and iPad catalog — nothing is fetched from Apple.";
     }
 
     if (/^(open|launch|start|show)\s+/.test(l) || /^(open files|open notepad|open settings|open chrome|open browser|open duckduckgo)$/.test(l)) {
       if (/emerald store|the store/.test(l) && !/play store|app store/.test(l)) {
         setTimeout(function () { goTo(1, true); openWin("browser"); ddgNavigate(STORE_HOME); }, 250);
-        return "Opening the Emerald Store.";
+        return "Right away. Opening the Emerald Store now.";
       }
       var app = parseAppName(l);
-      var pretty = { play: "the Play Store", appstore: "the App Store", leaf: "Leaf Player", journal: "Pocket Journal", clock: "Focus Clock", clearday: "ClearDay", offgrid: "Off Grid AI", tools: "Emerald Tools", settings: "Settings", files: "Files", notepad: "Notepad" };
+      var pretty = { play: "the Play Store", appstore: "the App Store", leaf: "Leaf Player", journal: "Pocket Journal", clock: "Focus Clock", clearday: "ClearDay", offgrid: "Off Grid AI", tools: "Emerald Tools", settings: "Settings", files: "Files", notepad: "Notepad", terminal: "Terminal" };
       if (app === "tools" && !toolsInstalled) {
         setTimeout(function () { goTo(1, true); openWin("browser"); ddgNavigate(STORE_HOME); }, 250);
         return "Emerald Tools isn’t installed yet. I opened the Store so you can download it.";
@@ -8639,11 +9381,11 @@ This app was installed from the mock App Store.</textarea>
         setTimeout(function () { goTo(1, true); if (a.store === "play") openPlayStore(); else openAppStore(); }, 250);
         return pretty[app] + " isn’t installed yet. I opened the " + (a.store === "play" ? "Play Store" : "App Store") + " so you can get it.";
       }
-      if (app === "chrome") { openBrowser(null, "chrome"); return "Opening Chrome on the Web root. It’s a Chrome-style session in this mockup, not a real Chrome install."; }
-      if (app === "ddg") { openBrowser(null, "ddg"); return "Opening the DuckDuckGo Browser."; }
+      if (app === "chrome") { openBrowser(null, "chrome"); return "Right away. Opening Chrome on the Web root. It’s a Chrome-style session in this mockup, not a real Chrome install."; }
+      if (app === "ddg") { openBrowser(null, "ddg"); return "Right away. Opening the DuckDuckGo Browser now."; }
       if (app) {
         setTimeout(function () { goTo(1, true); openWin(app); }, 250);
-        return "Opening " + (pretty[app] || app.charAt(0).toUpperCase() + app.slice(1)) + ".";
+        return "Right away. Opening " + (pretty[app] || app.charAt(0).toUpperCase() + app.slice(1)) + " now.";
       }
     }
 
@@ -8662,9 +9404,9 @@ This app was installed from the mock App Store.</textarea>
         openWin("files");
         if (term) { fsFilter = term; if ($("#fSearch")) $("#fSearch").value = term; renderFiles(); }
       }, 250);
-      if (!term) return "Opening Files. Type a name in the search box, or tell me the file you’re after.";
-      if (!hits.length) return "I couldn’t find anything named like “" + term + "” on this device. I opened Files so you can browse.";
-      return "I found " + hits.map(function (n) { return n.name; }).slice(0, 5).join(", ") + (hits.length > 5 ? "…" : "") + ". Opening Files.";
+      if (!term) return "Right away. Opening Files. Type a name in the search box, or tell me the file you’re after.";
+      if (!hits.length) return "I couldn’t find anything named like “" + term + "” on this device. I’ve opened Files so you can browse.";
+      return "I found " + hits.map(function (n) { return n.name; }).slice(0, 5).join(", ") + (hits.length > 5 ? "…" : "") + ". Opening Files now.";
     }
 
     function setToggle(name, on) {
@@ -8697,40 +9439,40 @@ This app was installed from the mock App Store.</textarea>
           on = key === "wifi" ? !wifiOn() : key === "bluetooth" ? !qsState.bluetooth : key === "night" ? !qsState.night : key === "peek" ? !peekEnabled.value : true;
         }
         setToggle(key, on);
-        return (key === "night" ? "Night light" : key === "wifi" ? "Wi-Fi" : key.charAt(0).toUpperCase() + key.slice(1)) + " is now " + (on ? "on" : "off") + ".";
+        return "Done. " + (key === "night" ? "Night light" : key === "wifi" ? "Wi-Fi" : key.charAt(0).toUpperCase() + key.slice(1)) + " is now " + (on ? "on" : "off") + ".";
       }
     }
     var vol = l.match(/(?:set |change |turn )?(volume|brightness)\s*(?:to\s*)?(\d{1,3})/);
     if (vol) {
       var n = Math.max(vol[1] === "brightness" ? 20 : 0, Math.min(100, Number(vol[2])));
       setQs(vol[1], n);
-      return "I set " + vol[1] + " to " + n + "%.";
+      return "Certainly. I have set " + vol[1] + " to " + n + "%.";
     }
     if (/^(mute|unmute)(\s+volume)?$/.test(l) || /volume (mute|off)/.test(l)) {
       setQs("volume", /unmute/.test(l) ? 60 : 0);
-      return /unmute/.test(l) ? "Volume is back at 60%." : "Volume is at 0%.";
+      return /unmute/.test(l) ? "Certainly. Volume is back at 60%." : "Of course. Volume is at 0%.";
     }
 
     if (/add (a )?notification|notify me|send (a )?notification|create (a )?notification/.test(l)) {
       var msg = (t.replace(/^(please\s+)?((add|send|create)\s+(a\s+)?notification|notify me)(:|\s+(that|about|saying))?\s*/i, "") || "Something to remember.").trim();
       addNotification("Assistant", "Note", msg, { toast: true });
-      return "I added a notification: “" + msg + "”.";
+      return "Done. I have added a notification: “" + msg + "”.";
     }
 
     var sm = l.match(/^(?:search for|look up|google|search the web for|search)\s+(.+)/);
     if (sm && !/files/.test(l)) {
       openBrowser(sm[1], "ddg");
-      return "Opening DuckDuckGo to search for “" + sm[1] + "”." + (wifiOn() && ddgOnline() ? "" : " Wi-Fi is off or you’re offline, so you’ll get the local fallback if the web isn’t reachable.");
+      return "Right away. Opening DuckDuckGo to search for “" + sm[1] + "”." + (wifiOn() && ddgOnline() ? "" : " Wi-Fi is off or you’re offline, so you’ll get the local fallback if the web isn’t reachable.");
     }
     if (/search the web|open browser/.test(l) || l === "chrome" || /duckduckgo|\bbrowser\b|look up|\bgoogle\b|website|browse/.test(l)) {
-      if (l === "chrome" || /open\s+(the\s+)?(google\s+)?chrome/.test(l)) { openBrowser(null, "chrome"); return "Opening Chrome on the Web root."; }
+      if (l === "chrome" || /open\s+(the\s+)?(google\s+)?chrome/.test(l)) { openBrowser(null, "chrome"); return "Right away. Opening Chrome on the Web root now."; }
       openBrowser();
       return "DuckDuckGo is the main browser, on the Web root with Chrome. Opening DuckDuckGo now.";
     }
 
     if (/go home|go to (the )?desktop|show (the )?desktop|back to (the )?desktop|return to (the )?desktop/.test(l)) {
       setTimeout(function () { goHome(); }, 250);
-      return (typeof isAndroidShell === "function" && isAndroidShell()) ? "Taking you to the home screen." : "Taking you to the desktop.";
+      return (typeof isAndroidShell === "function" && isAndroidShell()) ? "Certainly. Taking you to the home screen." : "Certainly. Returning you to the desktop.";
     }
     if (/desktop|taskbar|s task|timeline|\broots\b|where are my apps|what.?s on my desktop/.test(l))
       return "The desktop is one swipe to the right — a clean wallpaper and the clock. The assistant sits in the middle of the S taskbar. Apps branch off in category roots: Web (DuckDuckGo and Chrome), Files, Notes (Notepad), and System (Settings" + (toolsInstalled ? " and Emerald Tools" : "") + "). Hover or tap a branch or its icon to open an app. Use the Search button by the orb, or the Windows key, to search this PC.";
@@ -8746,13 +9488,13 @@ This app was installed from the mock App Store.</textarea>
       return "Desktop windows use a Windows 7 Aero look. Opening an app still goes fullscreen; restore, then drag to an edge or corner to snap. Snaps stay clear of the assistant in the middle while the taskbar is showing. Hover the maximize button for snap layouts.";
     if (/download|apk|\bexe\b|emerald store|installer/.test(l)) {
       setTimeout(function () { goTo(1, true); openWin("browser"); ddgNavigate(STORE_HOME); }, 350);
-      return "Opening the Emerald Store in the Browser. Download Emerald Tools and pick Windows for a mock .exe, or Android (APK) to try the install sheet. Nothing is fetched from the internet.";
+      return "Right away. Opening the Emerald Store in the Browser. Download Emerald Tools and pick Windows for a mock .exe, or Android (APK) to try the install sheet. Nothing is fetched from the internet.";
     }
 
     const fallbacks = [
-      "Not sure I follow. I can open or close apps, search files, change a setting, or lock the PC.",
+      "I’m not sure I follow. I can open or close apps, search files, change a setting, or lock the device.",
       "I only know this machine. Try “open Files,” “turn on night light,” “what did I download,” or “search the web.”",
-      "Say that another way? I can search this PC, summarize the browser page, or add a notification."
+      "Could you say that another way? I can search this PC, summarize the browser page, or add a notification."
     ];
     let hash = 0;
     for (let i = 0; i < l.length; i++) hash = (hash + l.charCodeAt(i) * (i + 1)) % fallbacks.length;
@@ -9096,6 +9838,38 @@ This app was installed from the mock App Store.</textarea>
       else { closeAllWindows(); showTaskbar(); }
       return;
     }
+    if (name === "jarvis-ai") {
+      goTo(0, false);
+      resetChat();
+      return;
+    }
+    if (name === "jarvis-chat") {
+      goTo(0, false);
+      resetChat();
+      addUser("Hello");
+      var el = addTyping();
+      fillAi(el, replyFor("Hello"));
+      return;
+    }
+    if (name === "jarvis-android") {
+      goTo(0, false);
+      resetChat();
+      return;
+    }
+    if (name === "terminal") {
+      goTo(1, false);
+      closeAllWindows();
+      if (typeof initTerminal === "function") initTerminal();
+      openWin("terminal");
+      return;
+    }
+    if (name === "terminal-android") {
+      goTo(1, false);
+      closeAllWindows();
+      if (typeof initTerminal === "function") initTerminal();
+      openWin("terminal");
+      return;
+    }
   }
 
   if (shot) {
@@ -9104,7 +9878,7 @@ This app was installed from the mock App Store.</textarea>
   }
 
   // Expose a tiny hook for the screenshot script
-  window.MyOS = { unlock: unlock, goTo: goTo, openWin: openWin, closeAllWindows: closeAllWindows, applyShot: applyShot, openBrowser: openBrowser, ddgNavigate: ddgNavigate, setBrowserEngine: setBrowserEngine, CHROME_HOME: CHROME_HOME, STORE_HOME: STORE_HOME, showTaskbar: showTaskbar, hideTaskbar: hideTaskbar, anyVisibleWindow: anyVisibleWindow, inCenterZone: inCenterZone, OS_NAME: OS_NAME, applyMode: applyMode, isAndroidShell: isAndroidShell, showDownloadChooser: showDownloadChooser, startDownload: startDownload, androidHome: androidHome, goHome: goHome, androidBack: androidBack, openRecents: openRecents, installTools: installTools, uninstallTools: uninstallTools, openSearch: openSearch, openQs: openQs, applySnap: applySnap, setQs: setQs, openPhonePanel: openPhonePanel, revealTaskbarByTap: revealTaskbarByTap, setTbStay: setTbStay, getTbStay: function () { return tbStaySec; }, tbTapHoldOn: function () { return !!tbTapHold; }, openPlayStore: openPlayStore, openAppStore: openAppStore, installApp: installApp, uninstallApp: uninstallApp, isAppInstalled: isAppInstalled, PLAY_HOME: PLAY_HOME, APPSTORE_HOME: APPSTORE_HOME, fsOpen: fsOpen, fsGoToPath: fsGoToPath, fsResolvePath: fsResolvePath, fsWinPath: fsWinPath, setShowHidden: setShowHidden, getFsCwd: function () { return fsCwd; }, openSettingsPage: openSettingsPage, showAccessDenied: showAccessDenied, openFsItem: openFsItem };
+  window.MyOS = { unlock: unlock, goTo: goTo, openWin: openWin, closeAllWindows: closeAllWindows, applyShot: applyShot, openBrowser: openBrowser, ddgNavigate: ddgNavigate, setBrowserEngine: setBrowserEngine, CHROME_HOME: CHROME_HOME, STORE_HOME: STORE_HOME, showTaskbar: showTaskbar, hideTaskbar: hideTaskbar, anyVisibleWindow: anyVisibleWindow, inCenterZone: inCenterZone, OS_NAME: OS_NAME, applyMode: applyMode, isAndroidShell: isAndroidShell, showDownloadChooser: showDownloadChooser, startDownload: startDownload, androidHome: androidHome, goHome: goHome, androidBack: androidBack, openRecents: openRecents, installTools: installTools, uninstallTools: uninstallTools, openSearch: openSearch, openQs: openQs, applySnap: applySnap, setQs: setQs, openPhonePanel: openPhonePanel, revealTaskbarByTap: revealTaskbarByTap, setTbStay: setTbStay, getTbStay: function () { return tbStaySec; }, tbTapHoldOn: function () { return !!tbTapHold; }, openPlayStore: openPlayStore, openAppStore: openAppStore, installApp: installApp, uninstallApp: uninstallApp, isAppInstalled: isAppInstalled, PLAY_HOME: PLAY_HOME, APPSTORE_HOME: APPSTORE_HOME, fsOpen: fsOpen, fsGoToPath: fsGoToPath, fsResolvePath: fsResolvePath, fsWinPath: fsWinPath, setShowHidden: setShowHidden, getFsCwd: function () { return fsCwd; }, openSettingsPage: openSettingsPage, showAccessDenied: showAccessDenied, openFsItem: openFsItem, termExec: function (line) { return termExec(line); }, ask: ask, replyFor: replyFor, isVoiceOn: function () { return isVoiceOn(); }, setVoiceOn: setVoiceOn, setHudState: setHudState };
 })();
 </script>
 </body>
